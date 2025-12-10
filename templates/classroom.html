@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aula 1 - Vista estática</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body class="bg-dark text-white">
+
+  <header class="topbar d-flex align-items-center px-3">
+    <div></div>
+    <div class="ms-auto">
+      <div id="avatar" class="avatar bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center"></div>
+      <a href="index.html" class="btn btn-outline-light btn-sm ms-2">Volver</a>
+    </div>
+  </header>
+
+  <div class="container-fluid">
+    <div class="row g-0">
+      <aside class="col-auto sidebar py-3 d-flex flex-column align-items-center">
+        <ul class="nav flex-column text-center w-100">
+          <li class="nav-item my-3">
+            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto active">A1<span class="label small mt-2">Aula 1</span></button>
+          </li>
+          <li class="nav-item my-3">
+            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto">A2<span class="label small mt-2">Aula 2</span></button>
+          </li>
+          <li class="nav-item my-3">
+            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto">A3<span class="label small mt-2">Aula 3</span></button>
+          </li>
+        </ul>
+
+        <div class="mt-auto text-center add-area w-100 pb-3">
+          <div class="divider mx-auto"></div>
+          <button class="add-btn btn btn-secondary rounded-circle my-3">+</button>
+          <div class="add-label small">Unirse a una clase</div>
+        </div>
+      </aside>
+
+      <main class="col main-content p-4">
+        <div class="card mb-4 panel-card">
+          <div class="card-body d-flex justify-content-between align-items-start">
+            <div>
+              <h1 class="h2 fw-bold">Aula 1</h1>
+              <p class="mb-1">[Nombre material]</p>
+              <p class="mb-0">[Nombre profesor]</p>
+            </div>
+            <div class="text-end">
+              <button class="btn btn-outline-dark">Editar clase</button>
+              <div class="mt-3 fw-bold">[Curso N°1]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card light-bg mb-4">
+          <div class="card-body">
+            <div class="mb-3">
+              <button class="btn btn-primary rounded-pill me-2">Nuevo comentario</button>
+            </div>
+
+            <div class="list-group">
+              <div class="list-group-item mb-3 gray-row d-flex align-items-center">
+                <div class="me-3 item-icon">📝</div>
+                <div class="item-title fw-bold">Tarea 1</div>
+              </div>
+
+              <div class="list-group-item mb-3 gray-row d-flex align-items-center">
+                <div class="me-3 item-icon">📄</div>
+                <div class="item-title fw-bold">Examen 1</div>
+              </div>
+
+              <div class="comment-block p-3 rounded">
+                <div class="d-flex">
+                  <div class="comment-avatar me-3">⮞</div>
+                  <div class="flex-fill">
+                    <h5 class="mb-1">Comentario de clase</h5>
+                    <div class="comment-text mb-2">Bienvenidos al aula 1 alumnos....</div>
+                    <input class="form-control reply-input" placeholder="Responder..." />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // avatar desde sessionStorage (si existe)
+    const user = sessionStorage.getItem('app_user') || 'Usuario';
+    document.getElementById('avatar').textContent = user.charAt(0).toUpperCase();
+  </script>
+</body>
+</html>

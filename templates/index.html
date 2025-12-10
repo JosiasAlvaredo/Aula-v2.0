@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inicio - Aulas</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body class="bg-dark text-white">
+
+  <header class="topbar d-flex align-items-center px-3">
+    <div class="ms-2"></div>
+    <div class="ms-auto d-flex align-items-center gap-3">
+      <div id="avatar" class="avatar bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center"></div>
+      <button id="logout" class="btn btn-outline-light btn-sm">LOGOUT</button>
+    </div>
+  </header>
+
+  <div class="container-fluid p-0">
+    <div class="row g-0">
+      <!-- Sidebar -->
+      <aside class="col-auto sidebar py-3 d-flex flex-column align-items-center">
+        <ul class="nav flex-column text-center w-100">
+          <li class="nav-item my-3">
+            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto" data-target="a1">A1<span class="label small mt-2">Aula 1</span></button>
+          </li>
+          <li class="nav-item my-3">
+            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto" data-target="a2">A2<span class="label small mt-2">Aula 2</span></button>
+          </li>
+          <li class="nav-item my-3">
+            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto" data-target="a3">A3<span class="label small mt-2">Aula 3</span></button>
+          </li>
+        </ul>
+
+        <div class="mt-auto text-center add-area w-100 pb-3">
+          <div class="divider mx-auto"></div>
+          <button class="add-btn btn btn-secondary rounded-circle my-3">+</button>
+          <div class="add-label small">Unirse a una clase</div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="col main-content p-4">
+        <div id="welcome" class="welcome-screen text-center py-5">
+          <h1 class="display-1 fw-bold">Bienvenido</h1>
+          <h2 id="welcome-username" class="display-4">"Usuario"</h2>
+        </div>
+
+        <!-- Aulas (todas ya en el HTML, se muestran/ocultan con JS) -->
+        <div id="aulas">
+          <!-- Aula 1 -->
+          <section id="a1" class="classroom-screen d-none">
+            <div class="card mb-4 panel-card">
+              <div class="card-body d-flex justify-content-between align-items-start">
+                <div>
+                  <h1 class="h2 fw-bold">Aula 1</h1>
+                  <p class="mb-1">[Nombre material]</p>
+                  <p class="mb-0">[Nombre profesor]</p>
+                </div>
+                <div class="text-end">
+                  <button class="btn btn-outline-dark edit-class-btn">Editar clase</button>
+                  <div class="mt-3 fw-bold">[Curso N°1]</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card light-bg mb-4">
+              <div class="card-body">
+                <div class="mb-3">
+                  <button class="btn btn-primary rounded-pill me-2">Nuevo comentario</button>
+                  <button class="btn btn-outline-secondary btn-sm close-view">Cerrar</button>
+                </div>
+
+                <div class="list-group">
+                  <div class="list-group-item mb-3 gray-row d-flex align-items-center">
+                    <div class="me-3 item-icon">📝</div>
+                    <div class="item-title fw-bold">Tarea 1</div>
+                  </div>
+
+                  <div class="list-group-item mb-3 gray-row d-flex align-items-center">
+                    <div class="me-3 item-icon">📄</div>
+                    <div class="item-title fw-bold">Examen 1</div>
+                  </div>
+
+                  <div class="comment-block p-3 rounded">
+                    <div class="d-flex">
+                      <div class="comment-avatar me-3">⮞</div>
+                      <div class="flex-fill">
+                        <h5 class="mb-1">Comentario de clase</h5>
+                        <div class="comment-text mb-2">Bienvenidos al aula 1 alumnos....</div>
+                        <input class="form-control reply-input" placeholder="Responder..." />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- Aula 2 -->
+          <section id="a2" class="classroom-screen d-none">
+            <div class="card mb-4 panel-card">
+              <div class="card-body d-flex justify-content-between align-items-start">
+                <div>
+                  <h1 class="h2 fw-bold">Aula 2</h1>
+                  <p class="mb-1">[Material 2]</p>
+                  <p class="mb-0">[Profesor B]</p>
+                </div>
+                <div class="text-end">
+                  <button class="btn btn-outline-dark edit-class-btn">Editar clase</button>
+                  <div class="mt-3 fw-bold">[Curso N°2]</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card light-bg mb-4">
+              <div class="card-body">
+                <div class="mb-3">
+                  <button class="btn btn-primary rounded-pill me-2">Nuevo comentario</button>
+                  <button class="btn btn-outline-secondary btn-sm close-view">Cerrar</button>
+                </div>
+
+                <div class="list-group">
+                  <div class="list-group-item mb-3 gray-row d-flex align-items-center">
+                    <div class="me-3 item-icon">📝</div>
+                    <div class="item-title fw-bold">Tarea A2</div>
+                  </div>
+
+                  <div class="comment-block p-3 rounded">
+                    <div class="d-flex">
+                      <div class="comment-avatar me-3">⮞</div>
+                      <div class="flex-fill">
+                        <h5 class="mb-1">Comentario de clase</h5>
+                        <div class="comment-text mb-2">Bienvenidos al aula 2....</div>
+                        <input class="form-control reply-input" placeholder="Responder..." />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- Aula 3 -->
+          <section id="a3" class="classroom-screen d-none">
+            <div class="card mb-4 panel-card">
+              <div class="card-body d-flex justify-content-between align-items-start">
+                <div>
+                  <h1 class="h2 fw-bold">Aula 3</h1>
+                  <p class="mb-1">[Material 3]</p>
+                  <p class="mb-0">[Profesor C]</p>
+                </div>
+                <div class="text-end">
+                  <button class="btn btn-outline-dark edit-class-btn">Editar clase</button>
+                  <div class="mt-3 fw-bold">[Curso N°3]</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card light-bg mb-4">
+              <div class="card-body">
+                <div class="mb-3">
+                  <button class="btn btn-primary rounded-pill me-2">Nuevo comentario</button>
+                  <button class="btn btn-outline-secondary btn-sm close-view">Cerrar</button>
+                </div>
+
+                <div class="list-group">
+                  <div class="list-group-item mb-3 gray-row d-flex align-items-center">
+                    <div class="me-3 item-icon">📄</div>
+                    <div class="item-title fw-bold">Material A3</div>
+                  </div>
+
+                  <div class="comment-block p-3 rounded">
+                    <div class="d-flex">
+                      <div class="comment-avatar me-3">⮞</div>
+                      <div class="flex-fill">
+                        <h5 class="mb-1">Comentario de clase</h5>
+                        <div class="comment-text mb-2">Bienvenidos al aula 3....</div>
+                        <input class="form-control reply-input" placeholder="Responder..." />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Verificar usuario; si no existe, redirigir a login
+    const user = sessionStorage.getItem('app_user');
+    if (!user) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('avatar').textContent = user.charAt(0).toUpperCase();
+      document.getElementById('welcome-username').textContent = '"' + user + '"';
+    }
+
+    // Logout
+    document.getElementById('logout').addEventListener('click', () => {
+      sessionStorage.removeItem('app_user');
+      window.location.href = 'login.html';
+    });
+
+    // Manejo de vistas (estático)
+    const classBtns = document.querySelectorAll('.class-btn');
+    classBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        // ocultar welcome y todas las aulas
+        document.getElementById('welcome').classList.add('d-none');
+        document.querySelectorAll('.classroom-screen').forEach(s => s.classList.add('d-none'));
+        // mostrar seleccionada
+        const sel = document.getElementById(target);
+        if (sel) sel.classList.remove('d-none');
+
+        // marcar active en sidebar
+        classBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Cerrar vista y volver al welcome
+    document.querySelectorAll('.close-view').forEach(b => {
+      b.addEventListener('click', () => {
+        document.getElementById('welcome').classList.remove('d-none');
+        document.querySelectorAll('.classroom-screen').forEach(s => s.classList.add('d-none'));
+        classBtns.forEach(b => b.classList.remove('active'));
+      });
+    });
+
+    // Botones editar (ejemplo)
+    document.querySelectorAll('.edit-class-btn').forEach(b => {
+      b.addEventListener('click', () => alert('Editar clase (ejemplo)'));
+    });
+  </script>
+</body>
+</html>

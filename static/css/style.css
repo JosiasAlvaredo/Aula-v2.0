@@ -1,0 +1,78 @@
+/* ../static/css/style.css
+   Ajustes personalizados sobre Bootstrap para parecidos visuales con las imágenes.
+   Mantén este archivo en static/css/style.css para que ../static/css/style.css sea válido.
+*/
+
+:root{
+  --bg-dark:#0f0f17;
+  --panel:#3a3a46;
+  --muted:#7f7f7f;
+  --purple:#2f2c6a;
+  --accent:#2a2350;
+  --light:#e6e6e6;
+  --white:#ffffff;
+  --card-radius:22px;
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Global */
+html, body { height: 100%; background-color: var(--bg-dark); color: var(--white); overflow-x: hidden; }
+.topbar { height: 72px; background: linear-gradient(180deg,#3b3950 0%, rgba(59,57,80,0.9) 100%); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
+
+/* Sidebar */
+.sidebar {
+  width: 88px;
+  background: var(--purple);
+  min-height: calc(100vh - 72px);
+  padding-top: 18px;
+  border-right: 0;
+}
+.class-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #3b3a45;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+}
+.class-btn.active { box-shadow: 0 0 0 6px rgba(255,255,255,0.02) inset; }
+.label { display: block; font-size: 12px; margin-top: 6px; color: #dcdde0; opacity: .95; }
+
+/* Add area */
+.add-area .divider { height: 2px; width: 40px; background: rgba(255,255,255,0.12); margin: 8px auto; }
+.add-btn { width: 58px; height: 58px; border-radius: 50%; background: #474754; border: none; color: #fff; font-size: 22px; }
+
+/* Main content */
+.main-content { background: var(--bg-dark); min-height: calc(100vh - 72px); padding: 40px; }
+.welcome-screen { padding-top: 60px; padding-bottom: 60px; }
+.welcome-screen .display-1 { font-size: clamp(48px, 10vw, 120px); line-height: 0.95; margin-bottom: 12px; }
+.welcome-screen .display-4 { font-size: clamp(28px, 6vw, 86px); opacity: .95; }
+
+/* Panel cards */
+.panel-card { background: var(--panel); border-radius: 20px; color: var(--white); }
+.light-bg { background: #e6e6e6; color: #222; border-radius: 18px; }
+
+/* Items */
+.gray-row { background: var(--muted); color: #fff; border-radius: 20px; padding: 14px; }
+.item-icon { width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #222; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow: 0 4px 0 rgba(0,0,0,0.12); }
+.item-title { font-size: 22px; }
+
+/* Comments */
+.comment-block { background: var(--muted); border-radius: 12px; padding: 12px; color: #fff; margin-top: 12px; }
+.comment-avatar { width:56px; height:56px; border-radius:50%; background:#fff; color:#222; display:flex; align-items:center; justify-content:center; }
+.comment-text { background:#fff; color:#222; border-radius:16px; padding:8px 12px; }
+
+/* Login box custom */
+.login-box { width: 520px; border-radius: 20px; background: rgba(58,58,70,0.95); color: var(--white); }
+
+/* Small utilities */
+.hidden { display: none !important; }
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .sidebar { width: 72px; }
+  .main-content { padding: 20px; }
+  .welcome-screen .display-1 { font-size: 56px; }
+  .welcome-screen .display-4 { font-size: 28px; }
+}

@@ -1,105 +1,173 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Aula 1 - Vista estática</title>
+  <!doctype html>
+  <html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{ course.nombre_clase if course else 'Aula' }} - Aula Virtual</title>
 
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="../static/css/style.css">
-</head>
-<body class="bg-dark text-white">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+      /* Ajustes rápidos para que la apariencia se acerque a la imagen proporcionada */
+      body { background:#0c1120; }
+      .sidebar { background:#2f3261; min-height:100vh; padding-top:24px; }
+      .class-btn { width:68px; height:68px; border-radius:50%; font-size:20px; line-height:1; }
+      .panel-card { border-radius:28px; background:#7f7f7f; color:#fff; }
+      .rounded-panel { border-radius:24px; background:#d8d8d8; padding:18px; }
+      .action-pill { border-radius:30px; background:#26223a; color:#fff; padding:12px 28px; margin-right:14px; border:none; }
+      .item-row { border-radius:28px; background:#7f7f7f; padding:22px; margin-bottom:14px; display:flex; align-items:center; gap:18px; }
+      .item-icon { width:72px; height:72px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; color:#000; }
+      .comment-box { border-radius:24px; background:#fff; padding:12px; color:#000; width:100%; }
+      .edit-btn { background:#3b3552; color:#fff; border-radius:20px; padding:8px 14px; text-decoration:none; }
+    </style>
+  </head>
+  <body class="text-white">
 
-  <header class="topbar d-flex align-items-center px-3">
-    <div></div>
-    <div class="ms-auto">
-      <div id="avatar" class="avatar bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center"></div>
-      <a href="index.html" class="btn btn-outline-light btn-sm ms-2">Volver</a>
-    </div>
-  </header>
-
-  <div class="container-fluid">
-    <div class="row g-0">
-      <aside class="col-auto sidebar py-3 d-flex flex-column align-items-center">
-        <ul class="nav flex-column text-center w-100">
-          <li class="nav-item my-3">
-            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto active">A1<span class="label small mt-2">Aula 1</span></button>
-          </li>
-          <li class="nav-item my-3">
-            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto">A2<span class="label small mt-2">Aula 2</span></button>
-          </li>
-          <li class="nav-item my-3">
-            <button class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto">A3<span class="label small mt-2">Aula 3</span></button>
-          </li>
-        </ul>
-
-        <div class="mt-auto text-center add-area w-100 pb-3">
-          <div class="divider mx-auto"></div>
-          <button class="add-btn btn btn-secondary rounded-circle my-3">+</button>
-          <div class="add-label small">Unirse a una clase</div>
+    <header class="d-flex align-items-center px-4" style="height:72px; background:#2f3351;">
+      <div class="me-auto text-white h5 mb-0">Aula Virtual</div>
+      <div class="d-flex align-items-center gap-3">
+        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center" style="width:44px;height:44px;">
+          {% if session.get('username') %} {{ session.username[0]|upper }} {% else %} U {% endif %}
         </div>
-      </aside>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">LOGOUT</a>
+        {% endif %}
+      </div>
+    </header>
 
-      <main class="col main-content p-4">
-        <div class="card mb-4 panel-card">
-          <div class="card-body d-flex justify-content-between align-items-start">
+    <div class="container-fluid">
+      <div class="row g-0">
+        <!-- Sidebar -->
+        <aside class="col-auto sidebar py-3 d-flex flex-column align-items-center">
+          <ul class="nav flex-column text-center w-100">
+            {% for c in courses[:10] %}
+              <li class="nav-item my-3">
+                <a href="{{ url_for('course_detail', course_id=c.id_clase) }}" class="btn class-btn btn-light d-flex flex-column align-items-center justify-content-center mx-auto text-decoration-none">
+                  <div class="fw-bold">{{ c.nombre_clase[:2]|upper }}</div>
+                  <small class="d-block mt-1 text-white">{{ c.nombre_clase }}</small>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div class="mt-auto text-center w-100 pb-4">
+            <div class="divider mx-auto" style="height:2px;width:40px;background:#fff;margin:18px 0"></div>
+
+            {% if session.get('posicion') in ['A','P'] %}
+              <!-- Botón: Crear usuario (admin) -->
+              <a href="{{ url_for('formUser') }}" class="btn btn-dark rounded-circle my-3" style="width:56px;height:56px;line-height:1.2">+</a>
+              <div class="small mt-1">Crear Alumno/Profesor</div>
+
+              <!-- Botón: Crear clase (admin) -->
+              <a href="{{ url_for('formClass') }}" class="btn btn-dark rounded-circle my-3" style="width:56px;height:56px;line-height:1.2">+</a>
+              <div class="small mt-1">Crear clase</div>
+            {% else %}
+              <button class="btn btn-dark rounded-circle my-3" disabled style="width:56px;height:56px;opacity:0.6">+</button>
+            {% endif %}
+          </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="col main-content p-4">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, msg in messages %}
+                <div class="alert alert-{{ category }} small">{{ msg }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <!-- Cabecera del curso -->
+          <div class="card mb-4 panel-card p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h1 class="display-4 fw-bold mb-1">{{ course.nombre_clase if course else 'Aula' }}</h1>
+                <h5 class="mb-1">{{ course.descripcion if course else '' }}</h5>
+                <p class="mb-0 small text-muted">Profesor: {{ instructor_name if instructor_name else '[Nombre profesor]' }}</p>
+              </div>
+              <div class="text-end">
+                {% if session.get('posicion') in ['P','A'] %}
+                  <a href="{{ url_for('create_course', course_id=course.id_clase) }}" class="edit-btn">Editar clase</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel acciones -->
+          <div class="rounded-panel mb-4">
+            <div class="d-flex gap-3 mb-3">
+              {% if session.get('posicion') in ['P','A'] %}
+                <button class="action-pill">Nuevo comentario</button>
+                <a href="{{ url_for('publish', course_id=course.id_clase) }}" class="action-pill">Nuevo examen</a>
+                <a href="{{ url_for('publish', course_id=course.id_clase) }}" class="action-pill">Nueva tarea</a>
+              {% else %}
+                <button class="action-pill" disabled>Nuevo comentario</button>
+              {% endif %}
+            </div>
+
+            <!-- Lista de items (tareas, examenes, publicaciones) -->
             <div>
-              <h1 class="h2 fw-bold">Aula 1</h1>
-              <p class="mb-1">[Nombre material]</p>
-              <p class="mb-0">[Nombre profesor]</p>
-            </div>
-            <div class="text-end">
-              <button class="btn btn-outline-dark">Editar clase</button>
-              <div class="mt-3 fw-bold">[Curso N°1]</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card light-bg mb-4">
-          <div class="card-body">
-            <div class="mb-3">
-              <button class="btn btn-primary rounded-pill me-2">Nuevo comentario</button>
-            </div>
-
-            <div class="list-group">
-              <div class="list-group-item mb-3 gray-row d-flex align-items-center">
-                <div class="me-3 item-icon">📝</div>
-                <div class="item-title fw-bold">Tarea 1</div>
-              </div>
-
-              <div class="list-group-item mb-3 gray-row d-flex align-items-center">
-                <div class="me-3 item-icon">📄</div>
-                <div class="item-title fw-bold">Examen 1</div>
-              </div>
-
-              <div class="comment-block p-3 rounded">
-                <div class="d-flex">
-                  <div class="comment-avatar me-3">⮞</div>
-                  <div class="flex-fill">
-                    <h5 class="mb-1">Comentario de clase</h5>
-                    <div class="comment-text mb-2">Bienvenidos al aula 1 alumnos....</div>
-                    <input class="form-control reply-input" placeholder="Responder..." />
+              {% for p in publications %}
+                {% if p.entregable %}
+                  <div class="item-row">
+                    <div class="item-icon">📝</div>
+                    <div style="flex:1;">
+                      <div class="h4 mb-1">{{ p.mensaje or 'Tarea' }}</div>
+                      <div class="small text-muted">Creada por {{ p.id_creador }} - {{ p.fecha_publicacion }}</div>
+                    </div>
+                    <div>
+                      {% if session.get('posicion') == 'E' %}
+                        <a href="{{ url_for('submit_publication', pub_id=p.id_publicacion) }}" class="btn btn-light">Entregar</a>
+                      {% else %}
+                        <a href="{{ url_for('course_detail', course_id=course.id_clase) }}" class="btn btn-outline-light">Ver entregas</a>
+                      {% endif %}
+                    </div>
                   </div>
-                </div>
-              </div>
+
+                {% elif p.entregable is not defined and (p.mensaje and 'examen' in (p.mensaje|lower)) %}
+                  <div class="item-row">
+                    <div class="item-icon">📋</div>
+                    <div style="flex:1;">
+                      <div class="h4 mb-1">{{ p.mensaje or 'Examen' }}</div>
+                      <div class="small text-muted">Creado por {{ p.id_creador }} - {{ p.fecha_publicacion }}</div>
+                    </div>
+                    <div>
+                      <a href="#" class="btn btn-light">Ver</a>
+                    </div>
+                  </div>
+
+                {% else %}
+                  <!-- Comentario público -->
+                  <div class="item-row" style="flex-direction:column; align-items:stretch;">
+                    <div class="d-flex align-items-center">
+                      <div class="item-icon">👤</div>
+                      <div style="flex:1;">
+                        <div class="h4 mb-1">Comentario de clase</div>
+                        <div class="small text-muted">{{ p.id_creador }} - {{ p.fecha_publicacion }}</div>
+                      </div>
+                    </div>
+                    <div class="mt-3 comment-box">
+                      {{ p.mensaje or '' }}
+                    </div>
+                    <div class="mt-3">
+                      <input class="form-control comment-box" placeholder="Responder..." />
+                    </div>
+                  </div>
+                {% endif %}
+              {% else %}
+                <div class="small text-muted">No hay publicaciones aún.</div>
+              {% endfor %}
             </div>
-
           </div>
-        </div>
-      </main>
+
+        </main>
+      </div>
     </div>
-  </div>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    // avatar desde sessionStorage (si existe)
-    const user = sessionStorage.getItem('app_user') || 'Usuario';
-    document.getElementById('avatar').textContent = user.charAt(0).toUpperCase();
-  </script>
-</body>
-</html>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+  </html>

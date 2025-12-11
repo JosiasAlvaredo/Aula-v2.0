@@ -39,7 +39,7 @@
         <ul class="nav flex-column text-center w-100">
           {% for c in courses[:3] %}
             <li class="nav-item my-3">
-              <a href="{{ url_for('course_detail', course_id=c.id_clase) }}" class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto text-decoration-none text-white">
+              <a href="{{ url_for('classroom', course_id=c.id_clase) }}" class="class-btn btn btn-dark rounded-circle d-flex flex-column align-items-center justify-content-center mx-auto text-decoration-none text-white">
                 {{ c.nombre_clase[:2]|upper }}
                 <span class="label small mt-2">{{ c.nombre_clase }}</span>
               </a>
@@ -52,15 +52,14 @@
         <div class="mt-auto text-center add-area w-100 pb-3">
           <div class="divider mx-auto"></div>
 
-          <!-- Botones visibles solo para Admin -->
-          {% if session.get('posicion') in ['A','P'] %}
+          {% if session.get('posicion') in ['A'] %}
             <a href="{{ url_for('formUser') }}" class="btn btn-secondary rounded-circle my-2" style="width:56px;height:56px;line-height:1.2">+</a>
             <div class="add-label small">Crear Alumno/Profesor</div>
-
+          {% elif session.get('posicion') in ['A','P'] %}
             <a href="{{ url_for('formClass') }}" class="btn btn-secondary rounded-circle my-2" style="width:56px;height:56px;line-height:1.2">+</a>
             <div class="add-label small">Crear clase</div>
           {% else %}
-            <!-- Botón para unirse (usuarios autenticados) -->
+
             {% if session.get('user_id') %}
               <button class="add-btn btn btn-secondary rounded-circle my-3" data-bs-toggle="modal" data-bs-target="#joinModal">+</button>
               <div class="add-label small">Unirse a una clase</div>
@@ -100,9 +99,9 @@
                   <h5 class="card-title">{{ course.nombre_clase }}</h5>
                   <p class="card-text small">{{ course.descripcion[:120] }}{% if course.descripcion|length > 120 %}...{% endif %}</p>
                   <div class="d-flex justify-content-between">
-                    <a href="{{ url_for('course_detail', course_id=course.id_clase) }}" class="btn btn-light btn-sm">Ver</a>
+                    <a href="{{ url_for('classroom', course_id=course.id_clase) }}" class="btn btn-light btn-sm">Ver</a>
                     {% if session.get('posicion') in ['P','A'] %}
-                      <a href="{{ url_for('create_course', course_id=course.id_clase) }}" class="btn btn-outline-light btn-sm">Editar</a>
+                      <a href="{{ url_for('formClass', course_id=course.id_clase) }}" class="btn btn-outline-light btn-sm">Editar</a>
                     {% endif %}
                   </div>
                 </div>
